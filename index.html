@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social media vocabulary</title>
+  <!-- Load Inter font and Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 3D card flip mechanics */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-indigo-200 selection:text-indigo-900">
+  <!-- Main container -->
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <!-- Header section -->
+    <header class="mb-8 text-center sm:mb-10">
+      <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-indigo-100 px-4 py-1.5 text-sm font-semibold text-indigo-800 sm:text-base">
+        <span>B1 English</span>
+        <span aria-hidden="true">•</span>
+        <span>Interactive Flashcards</span>
+      </div>
+      <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+        Social media vocabulary
+      </h1>
+      <p class="mx-auto mt-3 max-w-2xl text-lg text-slate-600 sm:text-xl">
+        Click or tap any card to flip it and see the English definition and an example sentence.
+      </p>
+
+      <!-- Controls bar -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div
+          id="progress-badge"
+          class="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-base font-semibold text-slate-700 shadow-sm"
+          aria-live="polite"
+        >
+          Flipped: <span id="flipped-count" class="text-indigo-600">0</span> / 5
+        </div>
+        <button
+          id="reset-btn"
+          type="button"
+          class="rounded-2xl border border-slate-300 bg-white px-5 py-2.5 text-base font-semibold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200 active:scale-[0.98]"
+        >
+          Reset cards
+        </button>
+      </div>
+    </header>
+
+    <!-- Cards grid -->
+    <main>
+      <div id="cards-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Cards are rendered dynamically via JavaScript -->
+      </div>
+    </main>
+
+    <!-- Subtle footer -->
+    <footer class="mt-12 text-center text-base text-slate-500">
+      Tip: You can also use <kbd class="rounded-md border border-slate-300 bg-white px-2 py-0.5 font-mono text-sm text-slate-700">Enter</kbd> or <kbd class="rounded-md border border-slate-300 bg-white px-2 py-0.5 font-mono text-sm text-slate-700">Space</kbd> when a card is focused.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Vocabulary dataset for B1 students
+      const vocabularyCards = [
+        {
+          id: 'post',
+          word: 'post',
+          pos: 'verb / noun',
+          accentBg: 'bg-indigo-50',
+          accentText: 'text-indigo-700',
+          borderHover: 'hover:border-indigo-300',
+          badgeBg: 'bg-indigo-100 text-indigo-800',
+          definition: 'To publish a photo, video, or message online for others to see.',
+          example: 'She posted a funny video from her holiday on TikTok.',
+          icon: `<svg class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>`
+        },
+        {
+          id: 'share',
+          word: 'share',
+          pos: 'verb',
+          accentBg: 'bg-sky-50',
+          accentText: 'text-sky-700',
+          borderHover: 'hover:border-sky-300',
+          badgeBg: 'bg-sky-100 text-sky-800',
+          definition: 'To send or repost someone else’s content so your friends can see it.',
+          example: 'Can you share that link in our class group chat?',
+          icon: `<svg class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>`
+        },
+        {
+          id: 'follow',
+          word: 'follow',
+          pos: 'verb',
+          accentBg: 'bg-emerald-50',
+          accentText: 'text-emerald-700',
+          borderHover: 'hover:border-emerald-300',
+          badgeBg: 'bg-emerald-100 text-emerald-800',
+          definition: 'To subscribe to someone’s account so you see their updates in your feed.',
+          example: 'I follow three football players and a science channel.',
+          icon: `<svg class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>`
+        },
+        {
+          id: 'scroll',
+          word: 'scroll',
+          pos: 'verb',
+          accentBg: 'bg-amber-50',
+          accentText: 'text-amber-700',
+          borderHover: 'hover:border-amber-300',
+          badgeBg: 'bg-amber-100 text-amber-800',
+          definition: 'To move text, images, or videos up or down on a screen.',
+          example: 'I scrolled for twenty minutes before doing my homework.',
+          icon: `<svg class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>`
+        },
+        {
+          id: 'like',
+          word: 'like',
+          pos: 'verb / noun',
+          accentBg: 'bg-rose-50',
+          accentText: 'text-rose-700',
+          borderHover: 'hover:border-rose-300',
+          badgeBg: 'bg-rose-100 text-rose-800',
+          definition: 'To press a button (often a heart or thumbs-up) to show you enjoy a post.',
+          example: 'Her new profile photo got over a hundred likes.',
+          icon: `<svg class="h-9 w-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`
+        }
+      ];
+
+      const gridEl = document.getElementById('cards-grid');
+      const flippedCountEl = document.getElementById('flipped-count');
+      const resetBtn = document.getElementById('reset-btn');
+
+      // Track which cards are currently flipped
+      const flippedIds = new Set();
+
+      function updateCounter() {
+        flippedCountEl.textContent = String(flippedIds.size);
+      }
+
+      function toggleCard(cardEl, id) {
+        const isNowFlipped = cardEl.classList.toggle('is-flipped');
+        cardEl.setAttribute('aria-pressed', String(isNowFlipped));
+
+        if (isNowFlipped) {
+          flippedIds.add(id);
+        } else {
+          flippedIds.delete(id);
+        }
+        updateCounter();
+      }
+
+      function renderCards() {
+        try {
+          const fragment = document.createDocumentFragment();
+
+          vocabularyCards.forEach((item) => {
+            const cardBtn = document.createElement('button');
+            cardBtn.type = 'button';
+            cardBtn.className = `flip-card perspective-1000 group block h-80 w-full cursor-pointer text-left focus:outline-none sm:h-84`;
+            cardBtn.setAttribute('aria-pressed', 'false');
+            cardBtn.setAttribute('aria-label', `${item.word} flashcard. Click to flip.`);
+
+            cardBtn.innerHTML = `
+              <div class="flip-card-inner rounded-3xl">
+                <!-- Front face -->
+                <div class="flip-card-face flex flex-col items-center justify-between rounded-3xl border-2 border-slate-200 bg-white p-7 shadow-sm transition duration-200 ${item.borderHover} group-hover:shadow-md group-focus-visible:ring-4 group-focus-visible:ring-indigo-300">
+                  <div class="flex w-full items-center justify-between">
+                    <span class="rounded-full px-3.5 py-1 text-sm font-semibold ${item.badgeBg}">
+                      ${item.pos}
+                    </span>
+                    <span class="text-sm font-medium text-slate-400">Tap to flip</span>
+                  </div>
+
+                  <div class="flex flex-col items-center text-center">
+                    <div class="mb-4 flex h-20 w-20 items-center justify-center rounded-2xl ${item.accentBg} ${item.accentText}">
+                      ${item.icon}
+                    </div>
+                    <h2 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+                      ${item.word}
+                    </h2>
+                  </div>
+
+                  <div class="h-2 w-16 rounded-full bg-slate-100"></div>
+                </div>
+
+                <!-- Back face -->
+                <div class="flip-card-face flip-card-back flex flex-col justify-between rounded-3xl border-2 border-indigo-200 bg-white p-7 shadow-md group-focus-visible:ring-4 group-focus-visible:ring-indigo-300">
+                  <div>
+                    <div class="mb-4 flex items-center justify-between">
+                      <span class="text-xl font-extrabold text-indigo-700">${item.word}</span>
+                      <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-600">
+                        Definition
+                      </span>
+                    </div>
+                    <p class="text-xl font-medium leading-relaxed text-slate-800">
+                      ${item.definition}
+                    </p>
+                  </div>
+
+                  <div class="rounded-2xl bg-slate-50 p-4 border border-slate-200/80">
+                    <p class="mb-1 text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Example
+                    </p>
+                    <p class="text-lg italic leading-snug text-slate-700">
+                      “${item.example}”
+                    </p>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            cardBtn.addEventListener('click', () => toggleCard(cardBtn, item.id));
+            fragment.appendChild(cardBtn);
+          });
+
+          gridEl.replaceChildren(fragment);
+          updateCounter();
+        } catch (error) {
+          gridEl.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-lg text-rose-800">
+              Sorry, there was a problem loading the flashcards. Please refresh the page.
+            </div>
+          `;
+        }
+      }
+
+      // Reset all cards to front face
+      resetBtn.addEventListener('click', () => {
+        const cards = gridEl.querySelectorAll('.flip-card');
+        cards.forEach((card) => {
+          card.classList.remove('is-flipped');
+          card.setAttribute('aria-pressed', 'false');
+        });
+        flippedIds.clear();
+        updateCounter();
+      });
+
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
